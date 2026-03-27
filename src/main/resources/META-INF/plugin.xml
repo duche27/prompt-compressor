@@ -1,15 +1,23 @@
-<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
 <idea-plugin>
     <id>com.github.duche27.promptcompressor</id>
-    <name>prompt-compressor</name>
+    <name>Prompt Compressor</name>
     <vendor>duche27</vendor>
+    <version>${pluginVersion}</version>
 
     <depends>com.intellij.modules.platform</depends>
 
-    <resource-bundle>messages.MyBundle</resource-bundle>
-
     <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.duche27.promptcompressor.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.duche27.promptcompressor.startup.MyProjectActivity" />
+        <toolWindow
+                id="Prompt Compressor"
+                anchor="right"
+                factoryClass="com.github.duche27.promptcompressor.ui.PromptToolWindowFactory"/>
+        <copyPastePreProcessor implementation="com.github.duche27.promptcompressor.paste.AutoCompressPasteProcessor"/>
     </extensions>
+
+    <actions>
+        <action id="CompressPromptAction" class="com.github.duche27.promptcompressor.actions.CompressSelectionAction">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+    </actions>
+    <resource-bundle>messages.MyBundle</resource-bundle>
 </idea-plugin>
